@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERGAMES - Emily Cristiane Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Efeito de Partículas -->
+    <div id="particles-container"></div>
+    
+    <!-- Efeito de Scanner -->
+    <div class="scanner"></div>
+    
+    <!-- Efeitos de Brilho Extra -->
+    <div class="glow-overlay"></div>
+    <div class="light-beam"></div>
+    
+    <div class="container">
+        <header>
+            <div class="title-container">
+                <h1 class="cyber-title glitch" data-text="CYBERGAMES">CYBERGAMES</h1>
+                <div class="pulse-ring"></div>
+                <div class="sparkle" style="top: 20%; left: 10%;"></div>
+                <div class="sparkle" style="top: 80%; left: 90%;"></div>
+                <div class="sparkle" style="top: 40%; left: 85%;"></div>
+            </div>
+            <p class="subtitle">🌟 SISTEMA CRIADO POR EMILY CRISTIANE 🌟</p>
+            <p class="subtitle">SELECIONE SUA MISSÃO CIBERNÉTICA</p>
+            <div class="neon-line"></div>
+        </header>
+        
+        <main class="games-grid">
+            <div class="game-card hologram">
+                <div class="card-glow"></div>
+                <div class="rainbow-border"></div>
+                <div class="game-icon">🚀</div>
+                <h2>ASTEROIDS ULTRA</h2>
+                <p>Destrua asteroides com armas de plasma em missão interestelar</p>
+                <button class="cyber-button pulse" onclick="showTutorial('asteroids')">
+                    <span class="btn-text">INICIAR MISSÃO</span>
+                    <div class="btn-shine"></div>
+                </button>
+            </div>
+            
+            <div class="game-card hologram">
+                <div class="card-glow"></div>
+                <div class="rainbow-border"></div>
+                <div class="game-icon">🐍</div>
+                <h2>SNAKE NEO</h2>
+                <p>Serpente cibernética com rastros de energia quântica</p>
+                <button class="cyber-button pulse" onclick="showTutorial('snake')">
+                    <span class="btn-text">INICIAR MISSÃO</span>
+                    <div class="btn-shine"></div>
+                </button>
+            </div>
+        </main>
+
+        <!-- Ranking Section -->
+        <section class="ranking-section">
+            <h3 class="ranking-title">🏆 HALL DA FAMA CIBERNÉTICO 🏆</h3>
+            <div class="ranking-tabs">
+                <button class="tab-button active" onclick="showRanking('asteroids')">ASTEROIDS</button>
+                <button class="tab-button" onclick="showRanking('snake')">SNAKE NEO</button>
+            </div>
+            <div class="ranking-content">
+                <div id="asteroids-ranking" class="ranking-list">
+                    <!-- Ranking será preenchido via JavaScript -->
+                </div>
+                <div id="snake-ranking" class="ranking-list" style="display: none;">
+                    <!-- Ranking será preenchido via JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>⚡ SISTEMA DESENVOLVIDO POR EMILY CRISTIANE - CYBERGAMES v4.0 ⚡</p>
+            <div class="energy-bar">
+                <div class="energy-fill"></div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Tela de Tutorial -->
+    <div id="tutorial-screen" class="game-screen">
+        <div class="tutorial-container">
+            <div class="tutorial-header">
+                <h2 class="tutorial-title">🎮 TUTORIAL - MISSÃO <span id="tutorial-game-name"></span></h2>
+                <div class="close-tutorial" onclick="hideTutorial()">✕</div>
+            </div>
+            
+            <div class="tutorial-content">
+                <div class="tutorial-step active" id="step1">
+                    <h3>🌟 BEM-VINDO AO CYBERGAMES! 🌟</h3>
+                    <p>Sistema desenvolvido por <span class="highlight">Emily Cristiane</span></p>
+                    <div class="tutorial-message">
+                        <p>✨ Prepare-se para uma experiência única no universo cybernético! ✨</p>
+                    </div>
+                </div>
+                
+                <div class="tutorial-step" id="step2">
+                    <h3>🎯 OBJETIVO PRINCIPAL</h3>
+                    <div class="tutorial-info">
+                        <div class="info-item">
+                            <span class="info-icon">🚀</span>
+                            <p><strong>ASTEROIDS ULTRA:</strong> Destrua asteroides e sobreviva o máximo possível!</p>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🐍</span>
+                            <p><strong>SNAKE NEO:</strong> Colete energia e cresça sem colidir consigo mesmo!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tutorial-step" id="step3">
+                    <h3>🎮 CONTROLES</h3>
+                    <div class="controls-grid">
+                        <div class="control-item">
+                            <span class="key">← →</span>
+                            <span class="action">Movimentação</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">↑</span>
+                            <span class="action">Acelerar</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">Espaço</span>
+                            <span class="action">Atirar</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">S</span>
+                            <span class="action">Arma Especial</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tutorial-step" id="step4">
+                    <h3>⭐ RECOMPENSAS E RANKING</h3>
+                    <div class="rewards-info">
+                        <p>✨ Seu nome será eternizado no <strong>Hall da Fama Cibernético</strong>!</p>
+                        <p>🌟 Pontuações mais altas = Mais brilho e reconhecimento!</p>
+                        <p>💫 Sistema de ranking em tempo real desenvolvido por Emily Cristiane</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tutorial-footer">
+                <div class="step-indicators">
+                    <span class="step-dot active"></span>
+                    <span class="step-dot"></span>
+                    <span class="step-dot"></span>
+                    <span class="step-dot"></span>
+                </div>
+                <div class="tutorial-buttons">
+                    <button class="cyber-button secondary" onclick="prevStep()">VOLTAR</button>
+                    <button class="cyber-button" onclick="nextStep()">PRÓXIMO</button>
+                    <button class="cyber-button primary" id="start-game-btn" onclick="startGameFromTutorial()">COMEÇAR JOGO!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Telas dos Jogos -->
+    <div id="asteroids-screen" class="game-screen">
+        <div class="game-header">
+            <h2 class="game-title">🚀 ASTEROIDS ULTRA 🚀</h2>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">PONTUAÇÃO</span>
+                    <span id="asteroids-score" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">VIDAS</span>
+                    <span id="asteroids-lives" class="stat-value">3</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">NÍVEL</span>
+                    <span id="asteroids-level" class="stat-value">1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">ESPECIAL</span>
+                    <span id="special-ammo" class="stat-value">3</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <canvas id="asteroids-canvas" width="1000" height="700"></canvas>
+            <div class="game-effects">
+                <div class="explosion-effect" id="explosion-container"></div>
+                <div class="power-up-indicator" id="power-up-indicator">
+                    <span>⭐ POWER UP ATIVO! ⭐</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-controls">
+            <button class="cyber-button" onclick="hideGame('asteroids')">VOLTAR</button>
+            <button class="cyber-button" onclick="resetAsteroids()">REINICIAR</button>
+            <button class="cyber-button special" id="special-weapon" onclick="activateSpecialWeapon()">
+                ⚡ ARMA ESPECIAL ⚡
+            </button>
+        </div>
+        
+        <div class="instructions">
+            <p>🎮 CONTROLES: ← → ROTACIONAR | ↑ ACELERAR | ESPAÇO ATIRAR | S ARMA ESPECIAL</p>
+        </div>
+    </div>
+
+    <div id="snake-screen" class="game-screen">
+        <div class="game-header">
+            <h2 class="game-title">🐍 SNAKE NEO 🐍</h2>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">PONTUAÇÃO</span>
+                    <span id="snake-score" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">NÍVEL</span>
+                    <span id="snake-level" class="stat-value">1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">COMPRIMENTO</span>
+                    <span id="snake-length" class="stat-value">1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">MULTIPLICADOR</span>
+                    <span id="snake-multiplier" class="stat-value">1x</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <canvas id="snake-canvas" width="800" height="800"></canvas>
+            <div class="trail-effect" id="trail-container"></div>
+        </div>
+        
+        <div class="game-controls">
+            <button class="cyber-button" onclick="hideGame('snake')">VOLTAR</button>
+            <button class="cyber-button" onclick="resetSnake()">REINICIAR</button>
+            <button class="cyber-button rainbow" onclick="activateRainbowMode()">
+                🌈 MODO ARCO-ÍRIS 🌈
+            </button>
+        </div>
+        
+        <div class="instructions">
+            <p>🎮 CONTROLES: ← ↑ → ↓ PARA MOVER | R MODO ARCO-ÍRIS</p>
+        </div>
+    </div>
+
+    <!-- Efeitos Sonoros -->
+    <audio id="laser-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-space-laser-shot-1680.mp3" preload="auto"></audio>
+    <audio id="explosion-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-explosion-with-debris-1703.mp3" preload="auto"></audio>
+    <audio id="powerup-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
